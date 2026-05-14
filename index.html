@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="grid-bg"></div>
+    <div class="container">
+        <header>
+            <div class="logo-area">
+                <div class="logo-box">✓</div>
+                <h1 class="logo-text">To-Do List</h1>
+            </div>
+            <p class="tagline">Stay organized. Get things done.</p>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h2 id="total-count">0</h2>
+                <span>TOTAL</span>
+            </div>
+            <div class="stat-card">
+                <h2 id="done-count">0</h2>
+                <span>DONE</span>
+            </div>
+            <div class="stat-card">
+                <h2 id="pending-count">0</h2>
+                <span>PENDING</span>
+            </div>
+        </div>
+
+        <div class="input-section">
+            <div class="input-group">
+                <input type="text" id="taskInput" placeholder="Add a new task...">
+                <button onclick="addTask()" class="add-btn">+ Add</button>
+            </div>
+            <div class="priority-selector">
+                <span>Priority:</span>
+                <button class="prio-tag high active" onclick="setPrio('High', this)"><span></span> High</button>
+                <button class="prio-tag medium" onclick="setPrio('Medium', this)"><span></span> Medium</button>
+                <button class="prio-tag low" onclick="setPrio('Low', this)"><span></span> Low</button>
+            </div>
+        </div>
+
+        <div class="filter-bar">
+            <button class="filter-btn active" onclick="filterTasks('all', this)">All</button>
+            <button class="filter-btn" onclick="filterTasks('pending', this)">Pending</button>
+            <button class="filter-btn" onclick="filterTasks('completed', this)">Completed</button>
+        </div>
+
+        <div id="taskList" class="task-container">
+            <!-- Tasks will appear here -->
+        </div>
+
+        <div class="footer-actions">
+            <button class="clear-btn" onclick="clearCompleted()">Clear completed</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
